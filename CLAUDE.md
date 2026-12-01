@@ -102,6 +102,7 @@ layouts/partials/image.html     # shared image-pipeline renderer (see "Images & 
 layouts/partials/head/custom-head.html       # canonical + hreflang; calls schema.html
 layouts/partials/head/schema.html            # schema.org JSON-LD
 layouts/shortcodes/img.html     # override: routes {{< img >}} through the pipeline
+layouts/shortcodes/video.html   # additive: self-hosted MP4 with poster (see "Images & media")
 layouts/_default/_markup/render-image.html   # markdown image render hook
 lychee.toml                     # link-check config (internal links only)
 .github/workflows/              # build.yml (PRs) and deploy.yml (master -> Pages)
@@ -110,6 +111,7 @@ static/css/custom.css           # branding + small fixes (see "Branding")
 static/img/                     # logo variants, social share image
 assets/img/blog/                # blog archive images, flat, shared by de + en + fr
 assets/img/home/                # home page photos
+assets/video/blog/              # small transcoded blog clips, shared by de + en + fr
 static/img/social-icons/        # signal.svg, discourse.svg (see Footer below)
 static/favicon.ico              # + favicon.svg, favicon-32x32.png, apple-touch-icon.png
 themes/dot-org-hugo-theme/      # submodule — NEVER edit files in here
@@ -125,7 +127,7 @@ row), `head.html` (front-matter `meta_title`), `byline.html` (per-language post 
 a guarded author lookup), `img.html` (image pipeline), `blog/list.html` (search indexing
 of `/blog/`), `robots.txt` (Sitemap line) and `sitemap.xml` (drops noindex pages).
 Additive, not forks — the theme has no equivalent: `index.html` (home page),
-`partials/image.html`, the render hook, `head/schema.html` and
+`partials/image.html`, `shortcodes/video.html`, the render hook, `head/schema.html` and
 `head/custom-head.html` (which fills a designated extension point the theme ships empty).
 
 The theme provides these designated extension points; use them instead of forking:
@@ -494,6 +496,12 @@ that need a fixed, unhashed URL (favicons, `logo.svg`, `social-share.png`).
   fill it in, in all three languages.
 - The Anfahrt map and any video go through the theme's iframe styles and the
   `youtube_enhanced` shortcode, never a raw `<iframe>`.
+- **Short clips are self-hosted, not uploaded to YouTube**, via `{{< video >}}`
+  (`layouts/shortcodes/video.html`). Never commit the phone original: transcode it to a
+  small H.264 MP4 in `assets/video/blog/` (≈540px wide, CRF ~30, `-an` when the audio
+  is only room noise, `-movflags +faststart`) — a 24-second clip came out at 1.4 MB from
+  a 23 MB WebM. Extract a poster frame into `assets/img/blog/`. The player uses
+  `preload="none"`, so only the poster loads until someone presses play.
 
 ## Search
 
