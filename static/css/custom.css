@@ -45,3 +45,15 @@
   width: auto;
   height: auto;
 }
+
+/* Self-hosted clips from layouts/shortcodes/video.html. Phone videos are usually
+   portrait; at the 895px content width one would be ~1600px tall. Cap the height
+   to the viewport and let the width follow the intrinsic aspect ratio. */
+.sf-video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 80vh;
+  background: #000;
+}

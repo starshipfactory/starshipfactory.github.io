@@ -1,0 +1,52 @@
+{{- /*
+  Self-hosted video. Additive — the theme has no equivalent (youtube_enhanced only
+  embeds YouTube, and Hugo has no built-in video shortcode).
+
+  Why self-hosted: a short clip from the space does not justify a YouTube upload and
+  a third-party embed, and keeping it on our own domain needs no Datenschutz change.
+  Keep the file small: transcode to H.264 MP4 (≈540px wide, CRF ~30, `-an` if the
+  audio is just room noise, `-movflags +faststart`) — a short clip should land in
+  the 1–2 MB range. Never commit the phone original.
+
+  Usage:
+    {{< video src="/video/blog/foo.mp4" poster="/img/blog/foo-poster.jpg"
+              label="What the video shows" caption="Optional caption" >}}
+
+  Params:
+    src      required. Root-relative path into assets/ (shared by all languages).
+    poster   optional. Root-relative path into assets/; converted to WebP.
+    label    accessible name for the <video>, translated per language.
+    caption  optional; wraps the video in <figure> with a <figcaption>.
+    muted    "true" (default) or "false". Set "false" only if the audio matters.
+
+  preload="none" means nothing but the poster is downloaded until the reader
+  presses play. Sizing comes from the intrinsic width/height plus the `.sf-video`
+  rule in static/css/custom.css, which keeps portrait clips from filling the screen.
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- $res := resources.Get (strings.TrimPrefix "/" $src) -}}
+{{- if not $res -}}
+  {{- errorf "video shortcode: %q not found in assets/ (%s)" $src .Position -}}
+{{- end -}}
+{{- $label := .Get "label" | default "" -}}
+{{- $caption := .Get "caption" -}}
+{{- $muted := ne (.Get "muted") "false" -}}
+
+{{- $poster := "" -}}
+{{- $w := 0 -}}
+{{- $h := 0 -}}
+{{- with .Get "poster" -}}
+  {{- with resources.Get (strings.TrimPrefix "/" .) -}}
+    {{- $p := .Resize (printf "%dx webp" (cond (gt .Width 720) 720 .Width)) -}}
+    {{- $poster = $p.RelPermalink -}}
+    {{- $w = $p.Width -}}
+    {{- $h = $p.Height -}}
+  {{- end -}}
+{{- end -}}
+
+{{- with $caption -}}<figure>{{- end -}}
+<video class="sf-video" controls playsinline preload="none"{{ if $muted }} muted{{ end }}{{ with $poster }} poster="{{ . }}"{{ end }}{{ if $w }} width="{{ $w }}" height="{{ $h }}"{{ end }}{{ with $label }} aria-label="{{ . }}"{{ end }}>
+  <source src="{{ $res.RelPermalink }}" type="{{ $res.MediaType.Type }}">
+  <a href="{{ $res.RelPermalink }}">{{ $label | default $res.Name }}</a>
+</video>
+{{- with $caption -}}<figcaption>{{ . | markdownify }}</figcaption></figure>{{- end -}}

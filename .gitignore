@@ -19,3 +19,6 @@ node_modules/
 # Claude Code: the agent definitions under .claude/agents/ are shared project
 # tooling and ARE tracked. Only the per-machine settings file is personal.
 .claude/settings.local.json
+
+# Directory for new article content
+new_article
