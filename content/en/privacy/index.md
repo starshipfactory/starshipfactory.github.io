@@ -731,6 +731,15 @@ Privacy policy:
 [https://www.google.com/policies/privacy/](https://www.google.com/policies/privacy/),
 opt-out: [https://adssettings.google.com/authenticated](https://adssettings.google.com/authenticated).
 
+### Nextcloud calendar
+
+On the [Calendar](/en/calendar/) page we embed a public calendar from our Nextcloud instance at
+cloud.starship-factory.ch. When you open that page, your browser connects to
+cloud.starship-factory.ch; in doing so, in particular your IP address and technical information
+about your browser are transmitted and processed in the server's log files, and Nextcloud may
+set technically necessary cookies. The Nextcloud instance is operated on our behalf by Hetzner
+Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany.
+
 ## Attribution
 
 [Based on privacy policy templates by RA Dr. Thomas Schwenke](https://datenschutz-generator.de)

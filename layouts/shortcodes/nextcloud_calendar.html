@@ -1,0 +1,27 @@
+{{- /*
+  Embed of a public Nextcloud calendar. Additive — the theme's iframe.html wraps
+  the frame in a fixed 3:2 box (.responsive-iframe-wrapper), which leaves a list of
+  events only ~250px tall on a phone. This gives the frame a viewport-based height
+  instead; see .sf-calendar__frame in static/css/custom.css.
+
+  The calendar loads as soon as the page does, from our Nextcloud at
+  cloud.starship-factory.ch (an external host) — the Datenschutz section
+  "Nextcloud-Kalender" covers that.
+
+  Only the /apps/calendar/embed/<token> route may be framed: it sends
+  `frame-ancestors 'self' *`, the public /p/<token> page sends `'self'` only.
+
+  Usage:
+    {{< nextcloud_calendar src="https://cloud.example/apps/calendar/embed/<token>/listMonth/now"
+                           title="Accessible name of the frame" >}}
+
+  Params:
+    src    required. The embed URL (optionally with a view, e.g. /listMonth/now).
+    title  required. Accessible name of the <iframe>, translated per language.
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- $title := .Get "title" -}}
+{{- if not (and $src $title) -}}
+  {{- errorf "nextcloud_calendar: src and title are both required (%s)" .Position -}}
+{{- end -}}
+<iframe class="sf-calendar__frame" src="{{ $src }}" title="{{ $title }}" referrerpolicy="no-referrer"></iframe>

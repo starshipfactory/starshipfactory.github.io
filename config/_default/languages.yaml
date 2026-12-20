@@ -30,14 +30,11 @@ de:
         name: "Anfahrt"
         url: "/anfahrt/"
         weight: 3
-      # External link to the Discourse forum, so no page of its own. The theme's
-      # header.html tags any menu URL starting with "http" with .external-link and
-      # renders an outbound arrow after it; static/js/external-links.js then adds
-      # target="_blank". relLangURL leaves absolute URLs untouched, so the href is
-      # emitted as written.
-      - identifier: "forum"
-        name: "Forum"
-        url: "https://discourse.starship-factory.ch/"
+      # Calendar page with an embedded Nextcloud calendar, see
+      # layouts/shortcodes/nextcloud_calendar.html.
+      - identifier: "kalender"
+        name: "Kalender"
+        url: "/kalender/"
         weight: 4
       # "Werkstatt" is a grouping entry only, like "Verein" below: it has no page
       # of its own, just the machine areas as children.
@@ -87,21 +84,31 @@ de:
         url: "/mitglied-werden/"
         parent: "verein"
         weight: 1
+      # External link to the Discourse forum, so no page of its own. The theme's
+      # header.html tags a child menu URL starting with "http" with
+      # .child-external-link and renders an outbound arrow after it;
+      # static/js/external-links.js then adds target="_blank". relLangURL leaves
+      # absolute URLs untouched, so the href is emitted as written.
+      - identifier: "forum"
+        name: "Forum"
+        url: "https://discourse.starship-factory.ch/"
+        parent: "verein"
+        weight: 2
       - identifier: "spenden"
         name: "Spenden"
         url: "/spenden/"
         parent: "verein"
-        weight: 2
+        weight: 3
       - identifier: "statuten"
         name: "Statuten"
         url: "/statuten/"
         parent: "verein"
-        weight: 3
+        weight: 4
       - identifier: "reglement"
         name: "Reglement/Charta"
         url: "/reglement/"
         parent: "verein"
-        weight: 4
+        weight: 5
     legal:
       - identifier: "datenschutz"
         name: "Datenschutz"
@@ -145,10 +152,10 @@ en:
         name: "How to find us"
         url: "/how-to-find-us/"
         weight: 3
-      # External link to the Discourse forum — see the German menu above.
-      - identifier: "forum"
-        name: "Forum"
-        url: "https://discourse.starship-factory.ch/"
+      # Calendar page — see the German menu above.
+      - identifier: "kalender"
+        name: "Calendar"
+        url: "/calendar/"
         weight: 4
       # Grouping entry only, no page of its own — see the German menu above.
       - identifier: "werkstatt"
@@ -195,21 +202,27 @@ en:
         url: "/become-a-member/"
         parent: "verein"
         weight: 1
+      # External link to the Discourse forum — see the German menu above.
+      - identifier: "forum"
+        name: "Forum"
+        url: "https://discourse.starship-factory.ch/"
+        parent: "verein"
+        weight: 2
       - identifier: "spenden"
         name: "Donate"
         url: "/donate/"
         parent: "verein"
-        weight: 2
+        weight: 3
       - identifier: "statuten"
         name: "Statutes"
         url: "/statutes/"
         parent: "verein"
-        weight: 3
+        weight: 4
       - identifier: "reglement"
         name: "Charter"
         url: "/charter/"
         parent: "verein"
-        weight: 4
+        weight: 5
     legal:
       - identifier: "datenschutz"
         name: "Privacy"
@@ -258,10 +271,10 @@ fr:
         name: "Nous trouver"
         url: "/nous-trouver/"
         weight: 3
-      # External link to the Discourse forum — see the German menu above.
-      - identifier: "forum"
-        name: "Forum"
-        url: "https://discourse.starship-factory.ch/"
+      # Calendar page — see the German menu above.
+      - identifier: "kalender"
+        name: "Agenda"
+        url: "/agenda/"
         weight: 4
       # Grouping entry only, no page of its own — see the German menu above.
       - identifier: "werkstatt"
@@ -308,21 +321,27 @@ fr:
         url: "/devenir-membre/"
         parent: "verein"
         weight: 1
+      # External link to the Discourse forum — see the German menu above.
+      - identifier: "forum"
+        name: "Forum"
+        url: "https://discourse.starship-factory.ch/"
+        parent: "verein"
+        weight: 2
       - identifier: "spenden"
         name: "Dons"
         url: "/dons/"
         parent: "verein"
-        weight: 2
+        weight: 3
       - identifier: "statuten"
         name: "Statuts"
         url: "/statuts/"
         parent: "verein"
-        weight: 3
+        weight: 4
       - identifier: "reglement"
         name: "Charte"
         url: "/charte/"
         parent: "verein"
-        weight: 4
+        weight: 5
     legal:
       - identifier: "datenschutz"
         name: "Confidentialité"

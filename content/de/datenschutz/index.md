@@ -310,6 +310,10 @@ Wir binden die Videos der Plattform “YouTube” des Anbieters Google LLC, 1600
 
 Wir binden die Landkarten des Dienstes “Google Maps” des Anbieters Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA, ein. Zu den verarbeiteten Daten können insbesondere IP-Adressen und Standortdaten der Nutzer gehören, die jedoch nicht ohne deren Einwilligung (im Regelfall im Rahmen der Einstellungen ihrer Mobilgeräte vollzogen), erhoben werden. Die Daten können in den USA verarbeitet werden. Datenschutzerklärung: [https://www.google.com/policies/privacy/](https://www.google.com/policies/privacy/), Opt-Out: [https://adssettings.google.com/authenticated](https://adssettings.google.com/authenticated).
 
+### Nextcloud-Kalender
+
+Auf der Seite [Kalender](/kalender/) binden wir einen öffentlichen Kalender aus unserer Nextcloud-Instanz unter cloud.starship-factory.ch ein. Beim Aufruf dieser Seite stellt Ihr Browser eine Verbindung zu cloud.starship-factory.ch her; dabei werden insbesondere Ihre IP-Adresse und technische Angaben zu Ihrem Browser übermittelt und in den Logfiles des Servers verarbeitet, und die Nextcloud kann technisch notwendige Cookies setzen. Die Nextcloud-Instanz wird in unserem Auftrag von der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Deutschland, betrieben.
+
 ## Attribution
 
 [Basierend auf Vorlagen für Datenschutzerklärungen von RA Dr. Thomas Schwenke](https://datenschutz-generator.de)
