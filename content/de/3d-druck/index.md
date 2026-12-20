@@ -1,6 +1,6 @@
 ---
 title: "3D-Druck"
-description: "Prusa XL, Prusa MK4, mehrere Ender und ein Anycube-Resin-Drucker mit Curing Station: der 3D-Druck-Bereich der Starship Factory in Basel."
+description: "Prusa MK4, mehrere Ender und ein Anycubic-Resin-Drucker mit Curing Station: der 3D-Druck-Bereich der Starship Factory in Basel."
 translationKey: "3d-printing"
 ---
 
@@ -12,19 +12,7 @@ für feine Details. Dein Modell bringst du als STL mit, geschnitten wird vor Ort
 
 {{< columns count=2 >}}
 {{< column >}}
-## Prusa XL
-Mit dem Prusa XL kann mit zwei Filamenten gleichzeitig gedruckt werden — für zweifarbige
-Teile oder für Stützstrukturen aus einem anderen Material. Er ist auch unser Drucker für
-grosse Werkstücke.
-{{< /column >}}
-{{< column >}}
-{{< img src="/img/3d-druck/3d_printer_prusa_xl.jpeg" alt="Prusa XL" loading="eager" fetchpriority="high" sizes="column" >}}
-{{< /column >}}
-{{< /columns >}}
-
-{{< columns count=2 >}}
-{{< column >}}
-{{< img src="/img/3d-druck/3d_printer_resin_anycubic.jpeg" alt="Anycube Photon Mono M7 Max" sizes="column" >}}
+{{< img src="/img/3d-druck/3d_printer_resin_anycubic.jpeg" alt="Anycubic Photon Mono M7 Max" loading="eager" fetchpriority="high" sizes="column" >}}
 {{< /column >}}
 {{< column >}}
 ## Anycubic Photon Mono M7 Max
