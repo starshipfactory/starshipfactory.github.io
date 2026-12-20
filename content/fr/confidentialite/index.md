@@ -798,6 +798,16 @@ Déclaration de protection des données :
 [https://www.google.com/policies/privacy/](https://www.google.com/policies/privacy/), opt-out :
 [https://adssettings.google.com/authenticated](https://adssettings.google.com/authenticated).
 
+### Agenda Nextcloud
+
+Sur la page [Agenda](/fr/agenda/), nous intégrons un agenda public provenant de notre instance
+Nextcloud à l’adresse cloud.starship-factory.ch. Lorsque vous ouvrez cette page, votre
+navigateur établit une connexion avec cloud.starship-factory.ch ; ce faisant, votre adresse IP
+et des informations techniques sur votre navigateur sont notamment transmises et traitées dans
+les fichiers journaux du serveur, et Nextcloud peut déposer des cookies techniquement
+nécessaires. L’instance Nextcloud est exploitée pour notre compte par Hetzner Online GmbH,
+Industriestr. 25, 91710 Gunzenhausen, Allemagne.
+
 ## Attribution
 
 [Basé sur des modèles de déclarations de protection des données de Me Thomas Schwenke](https://datenschutz-generator.de)

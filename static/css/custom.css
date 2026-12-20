@@ -57,3 +57,16 @@
   max-height: 80vh;
   background: #000;
 }
+
+/* Embedded Nextcloud calendar from layouts/shortcodes/nextcloud_calendar.html.
+   The theme's .responsive-iframe-wrapper is a fixed 3:2 box, which leaves a list of
+   events only ~250px tall on a phone. Give the frame a viewport-based height with a
+   floor instead; the width stays fluid. */
+.sf-calendar__frame {
+  display: block;
+  width: 100%;
+  height: 75vh;
+  min-height: 450px;
+  max-height: 800px;
+  border: 0;
+}
