@@ -47,6 +47,10 @@ jobs:
         # Pagefind indexes the built output, so it has to run after Hugo.
         run: npx -y pagefind --site public
 
+      - name: Check preview images
+        # og:image files that were not built, i.e. shared links without a picture.
+        run: python3 .github/scripts/check_preview_images.py public
+
       - name: Test the social media script
         run: python3 -B .github/scripts/test_social_media.py
 
