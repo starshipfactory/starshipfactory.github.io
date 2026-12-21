@@ -515,6 +515,10 @@ lists stay diffable; only the German feed is posted, because German is the sourc
 and the account is Basel-local. Nothing else marks a post for Instagram, and a post without
 the tag is never posted.
 
+The same tag also posts to the club's **Facebook Page**, as a link post, once the repository
+variable `FB_PAGE_ID` is set. Everything below applies to both networks unless it says
+otherwise.
+
 The pipeline has three parts, and the split is deliberate — **Hugo prepares, the workflow
 only posts**:
 
@@ -525,20 +529,24 @@ only posts**:
   the image is a 1080px-wide derivative, cropped to 4:5 or 1.91:1 only when it falls
   outside that range. Source image: `images[0]` in front matter, else the first bundle
   image, else the first Markdown image. Every other tag feed takes the theme's template,
-  copied verbatim.
+  copied verbatim. `<media:description>` carries the Facebook text: the same caption without
+  the "link in bio" line, since links are clickable there.
 - **`build.yml`** runs `instagram.py check` on every PR. A tagged post with no usable
   image, a caption over 2,200 characters or more than 30 hashtags fails the build.
 - **`instagram.yml`** runs `instagram.py publish` after every successful deploy, daily
   and on demand (dry run by default). It reads the **live** German feed and posts each item
-  that is not yet on the account.
+  that is not yet on the account. The networks run independently: a failure on one neither
+  blocks the other nor causes a repost there.
 
 **How "new" is decided — do not replace this with git diffs or a state file.** The
 Instagram account is the record: every caption contains the post's permalink, and an item
 is skipped when its permalink appears in one of the account's ~200 most recent captions.
 That makes every run idempotent, retries free, and keeps the workflow from ever writing to
-`master` (a push there is a deploy). Consequences:
+`master` (a push there is a deploy). The Facebook Page is its own record in the same way:
+the permalink is looked up in the text and attached link of its ~200 latest posts.
+Consequences:
 
-- Do not edit the link out of a posted caption on Instagram; the post would be posted again
+- Do not edit the link out of a post on Instagram or Facebook; the post would be posted again
   on the next run. The age guard below limits the damage.
 - Only items dated within the last 30 days (`--max-age-days`) are considered, so tagging
   an old archive post does nothing unless you run the workflow by hand with a larger value.
@@ -555,6 +563,10 @@ That makes every run idempotent, retries free, and keeps the workflow from ever 
    `IG_USER_ID` and `IG_ACCESS_TOKEN`.
 4. Repository variable **`INSTAGRAM_ENABLED=true`**. Until then the automatic runs are
    skipped; manual dry runs work regardless. Optional: `IG_API_VERSION` (default `v26.0`).
+5. For Facebook: the System User token in `IG_ACCESS_TOKEN` additionally needs
+   `pages_manage_posts` (an Instagram Login token cannot post to a Page), the System User
+   needs content access to the Page, and the repository variable **`FB_PAGE_ID`** must be
+   set. Leave it unset to post to Instagram only.
 
 ## Search
 

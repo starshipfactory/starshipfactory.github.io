@@ -1,9 +1,9 @@
-name: Post to Instagram
+name: Post to Instagram and Facebook
 
 # Posts blog posts tagged `instagram` (params.instagram.tag) to the club's Instagram
-# account. Hugo prepares caption and image in /tags/instagram/index.xml (see
+# account and Facebook Page. Hugo prepares caption and image in /tags/instagram/index.xml (see
 # layouts/tags/term.rss.xml); .github/scripts/instagram.py posts every item in that feed
-# whose permalink is not yet in one of the account's captions.
+# whose permalink is not yet in one of the account's captions, and likewise for the Page.
 #
 # Because the account is the record of what was posted, every trigger below is safe to
 # fire any number of times:
@@ -15,6 +15,7 @@ name: Post to Instagram
 # Setup — see the "Instagram" section in CLAUDE.md:
 #   environment `instagram`: secrets IG_USER_ID and IG_ACCESS_TOKEN
 #   repository variable INSTAGRAM_ENABLED=true, which switches the automatic runs on
+#   repository variable FB_PAGE_ID, optional: also post to this Facebook Page
 on:
   workflow_run:
     workflows: ["Deploy to GitHub Pages"]
@@ -62,6 +63,8 @@ jobs:
           # graph.instagram.com for an Instagram Login token.
           IG_API_HOST: ${{ vars.IG_API_HOST }}
           IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+          # Unset: Facebook is skipped. Needs a System User token with pages_manage_posts.
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
           MAX_AGE_DAYS: ${{ inputs.max_age_days || 30 }}
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
         run: |
