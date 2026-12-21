@@ -36,6 +36,7 @@ Environment for publish:
 
 import argparse
 import email.utils
+import http.client
 import json
 import os
 import re
@@ -170,27 +171,43 @@ class Graph:
 
     def call(self, method, path_or_url, params=None):
         params = dict(params or {}, access_token=self.token)
-        url = path_or_url if path_or_url.startswith("https://") else f"{self.base}/{path_or_url}"
+        is_url = path_or_url.startswith("https://")
+        url = path_or_url if is_url else f"{self.base}/{path_or_url}"
+        # For error messages, which must never contain the URL: it can carry the token.
+        what = f"{method} {'next page' if is_url else path_or_url}"
         data = None
         if method == "GET":
             url = f"{url}{'&' if '?' in url else '?'}{urllib.parse.urlencode(params)}"
         else:
             data = urllib.parse.urlencode(params).encode()
         request = urllib.request.Request(url, data=data, method=method, headers={"User-Agent": USER_AGENT})
+        # Every failure becomes a GraphError, so that it stays confined to one network.
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
-                return json.load(response)
+                result = json.load(response)
         except urllib.error.HTTPError as error:
-            # Report Meta's error message, never the URL: it can carry the token.
             try:
                 detail = json.load(error).get("error", {})
                 message = f"{detail.get('type')}: {detail.get('message')} (code {detail.get('code')})"
-            except ValueError:
+            except (ValueError, AttributeError, OSError, http.client.HTTPException):
                 message = error.reason
-            what = "next page" if path_or_url.startswith("https://") else path_or_url
-            raise GraphError(f"{method} {what} failed: HTTP {error.code} {message}") from None
+            raise GraphError(f"{what} failed: HTTP {error.code} {message}") from None
         except OSError as error:  # DNS failure, timeout, dropped connection
-            raise GraphError(f"{method} request failed: {error}") from None
+            raise GraphError(f"{what} failed: {error}") from None
+        except http.client.HTTPException as error:  # the text of InvalidURL quotes the URL
+            raise GraphError(f"{what} failed: {type(error).__name__}") from None
+        except ValueError:
+            raise GraphError(f"{what} failed: the response is not JSON") from None
+        if not isinstance(result, dict):
+            raise GraphError(f"{what} failed: unexpected response")
+        return result
+
+    def create(self, path, params):
+        """POST that creates an object; returns its ID."""
+        created = self.call("POST", path, params).get("id")
+        if not created:
+            raise GraphError(f"POST {path} returned no ID")
+        return created
 
     def recent(self, path, fields):
         """The newest MEDIA_LOOKBACK entries of a paged edge."""
@@ -227,7 +244,7 @@ class Instagram:
         return f"image: {item.image}", item.caption
 
     def post(self, item):
-        container = self.graph.call("POST", f"{self.user_id}/media", {"image_url": item.image, "caption": item.caption})["id"]
+        container = self.graph.create(f"{self.user_id}/media", {"image_url": item.image, "caption": item.caption})
         # Instagram fetches and processes the image asynchronously; publishing before
         # the container is FINISHED fails.
         for _ in range(20):
@@ -239,8 +256,11 @@ class Instagram:
             time.sleep(3)
         else:
             raise GraphError(f"media container {container} not ready after 60s")
-        media_id = self.graph.call("POST", f"{self.user_id}/media_publish", {"creation_id": container})["id"]
-        return self.graph.call("GET", media_id, {"fields": "permalink"}).get("permalink", media_id)
+        media_id = self.graph.create(f"{self.user_id}/media_publish", {"creation_id": container})
+        try:
+            return self.graph.call("GET", media_id, {"fields": "permalink"}).get("permalink", media_id)
+        except GraphError:
+            return media_id  # The post is online; only the link for the log is missing.
 
 
 class Facebook:
@@ -273,7 +293,8 @@ class Facebook:
         return f"link: {item.link}", item.facebook
 
     def post(self, item):
-        return self.graph.call("POST", f"{self.page_id}/feed", {"message": item.facebook, "link": item.link})["id"]
+        post_id = self.graph.create(f"{self.page_id}/feed", {"message": item.facebook, "link": item.link})
+        return f"https://www.facebook.com/{post_id}"
 
 
 def fetch(url):
@@ -287,8 +308,13 @@ def is_live(url):
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             return response.status == 200
-    except urllib.error.URLError:
+    except (OSError, http.client.HTTPException):  # includes HTTP errors and timeouts
         return False
+
+
+def env(name, default=""):
+    """An environment variable without the whitespace that copy and paste tends to add."""
+    return os.environ.get(name, "").strip() or default
 
 
 def cmd_publish(args):
@@ -314,15 +340,15 @@ def cmd_publish(args):
     if not candidates:
         return 0
 
-    user_id, token = os.environ.get("IG_USER_ID"), os.environ.get("IG_ACCESS_TOKEN")
-    page_id = os.environ.get("FB_PAGE_ID")
-    version = os.environ.get("IG_API_VERSION") or "v26.0"
+    user_id, token = env("IG_USER_ID"), env("IG_ACCESS_TOKEN")
+    page_id = env("FB_PAGE_ID")
+    version = env("IG_API_VERSION", "v26.0")
     connected = bool(user_id and token)
     if not connected and not args.dry_run:
         print("::error::IG_USER_ID and IG_ACCESS_TOKEN must be set to publish.")
         return 1
 
-    networks = [Instagram(Graph(os.environ.get("IG_API_HOST") or "graph.facebook.com", version, token), user_id)]
+    networks = [Instagram(Graph(env("IG_API_HOST", "graph.facebook.com"), version, token), user_id)]
     if page_id:
         networks.append(Facebook(Graph("graph.facebook.com", version, token), page_id))
     else:

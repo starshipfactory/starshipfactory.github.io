@@ -47,6 +47,9 @@ jobs:
         # Pagefind indexes the built output, so it has to run after Hugo.
         run: npx -y pagefind --site public
 
+      - name: Test the Instagram and Facebook script
+        run: python3 -B .github/scripts/test_instagram.py
+
       - name: Check Instagram feed
         # Posts tagged `instagram` are posted by instagram.yml once merged. Catch what
         # Instagram would reject (no image, caption too long, …) here, not after merge.

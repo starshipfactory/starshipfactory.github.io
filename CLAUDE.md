@@ -107,7 +107,8 @@ layouts/shortcodes/video.html   # additive: self-hosted MP4 with poster (see "Im
 layouts/_default/_markup/render-image.html   # markdown image render hook
 lychee.toml                     # link-check config (internal links only)
 .github/workflows/              # build.yml (PRs), deploy.yml (master -> Pages), instagram.yml
-.github/scripts/instagram.py    # validates the Instagram feed and posts to the Instagram API
+.github/scripts/instagram.py    # validates the Instagram feed, posts to Instagram and Facebook
+.github/scripts/test_instagram.py  # its tests, against a fake Graph API; run by build.yml
 static/CNAME                    # starship-factory.ch, copied into public/ on build
 static/css/custom.css           # branding + small fixes (see "Branding")
 static/img/                     # logo variants, social share image
@@ -533,6 +534,7 @@ only posts**:
   the "link in bio" line, since links are clickable there.
 - **`build.yml`** runs `instagram.py check` on every PR. A tagged post with no usable
   image, a caption over 2,200 characters or more than 30 hashtags fails the build.
+  It also runs `test_instagram.py`, which never contacts Meta.
 - **`instagram.yml`** runs `instagram.py publish` after every successful deploy, daily
   and on demand (dry run by default). It reads the **live** German feed and posts each item
   that is not yet on the account. The networks run independently: a failure on one neither
