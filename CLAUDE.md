@@ -36,7 +36,12 @@ undo it rather than as work to do.
 - **Static site generator:** [Hugo](https://github.com/gohugoio/hugo), **extended** edition
   (the theme compiles SCSS via `sass-embedded`). The theme declares `min_version = "0.121.0"`
   in `theme.toml`; the version actually used is whatever the **`hugo-extended` npm
-  dependency** resolves to (`^0.148.1` at the time of writing).
+  dependency** says: pinned to exactly `0.166.0`. **Do not go below 0.162.0** — older
+  versions do not publish `og:image` files that live in `assets/`, so shared links lose
+  their preview image. **Do not go to 0.172.2 or later yet** — it has removed `.Site.Data`,
+  `.Site.Languages` and `.Site.Sites`, which the site still uses, and the build fails
+  (0.167–0.171 are untested). Hugo also runs PostCSS in a file-system sandbox now;
+  `browserslist` 4.24 fails in it with `ERR_ACCESS_DENIED`, 4.29 and later work.
 - **Theme:** [cncf/dot-org-hugo-theme](https://github.com/cncf/dot-org-hugo-theme),
   `theme_version` 0.1.8, MIT.
 - **Node.js:** required — it supplies the Hugo binary (`hugo-extended`) *and* the PostCSS /
@@ -44,14 +49,14 @@ undo it rather than as work to do.
 - **Search:** [Pagefind](https://pagefind.app/), run as a post-build step over `public/`.
 
 **The Hugo binary comes from npm.** Do not install Hugo separately in CI or you end up
-running a different version than local. Add a floor in config so a wrong version fails loudly
-instead of strangely:
+running a different version than local. The floor in config makes Hugo **warn** about a wrong
+version; it does not stop the build, so run `npm ci` after pulling a version change:
 
 ```yaml
 # config/_default/hugo.yaml
 module:
   hugoVersion:
-    min: "0.121.0"
+    min: "0.162.0"
     extended: true
 ```
 
@@ -108,6 +113,7 @@ layouts/_default/_markup/render-image.html   # markdown image render hook
 lychee.toml                     # link-check config (internal links only)
 .github/workflows/              # build.yml (PRs), deploy.yml (master -> Pages), social-media.yml
 .github/scripts/social_media.py    # validates the social media feed, posts to Instagram and Facebook
+.github/scripts/check_preview_images.py  # fails build.yml if an og:image was not built
 .github/scripts/test_social_media.py  # its tests, against a fake Graph API; run by build.yml
 static/CNAME                    # starship-factory.ch, copied into public/ on build
 static/css/custom.css           # branding + small fixes (see "Branding")
@@ -481,9 +487,8 @@ that need a fixed, unhashed URL (favicons, `logo.svg`, `social-share.png`).
   second origin staying up, and every image should be served from our own domain.
 
   The hook sits at the legacy `layouts/_default/_markup/` path rather than the 0.146+
-  `layouts/_markup/`, because that works with no deprecation warning and stays compatible
-  with the `min: "0.121.0"` floor. On the new path it would silently stop firing below
-  0.146 instead of failing loudly.
+  `layouts/_markup/`. It was put there when the version floor was still 0.121.0; it works
+  with no deprecation warning, so there is no need to move it.
 - Once a page's images all go through the pipeline, set `build: {publishResources: false}`
   in its front matter, or the unprocessed original ships alongside the derivative. This is
   a page-bundle concern only — `assets/` files are published only when something calls
