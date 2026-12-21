@@ -2,12 +2,12 @@
 """Post new blog posts to Instagram and the Facebook Page, from the feed Hugo prepares.
 
 Hugo does the content work: layouts/tags/term.rss.xml turns every blog post tagged with
-params.instagram.tag into a feed item with a finished caption, an Instagram-ready JPEG and
+params.social_media.tag into a feed item with a finished caption, an Instagram-ready JPEG and
 the text for Facebook. This script only validates that feed and talks to the Graph API.
 Standard library only, so the workflow needs no install step.
 
-    instagram.py check FEED [--public DIR]   validate a built feed; used on pull requests
-    instagram.py publish [--feed URL|FILE]   post every item that is not online yet
+    social_media.py check FEED [--public DIR]   validate a built feed; used on pull requests
+    social_media.py publish [--feed URL|FILE]   post every item that is not online yet
 
 How "new" is decided: the account itself is the record of what was posted. Every caption
 contains the post's permalink, so an item whose permalink already appears in one of the
@@ -25,12 +25,12 @@ caption on Instagram), only items dated within --max-age-days are considered.
 
 Environment for publish:
     IG_USER_ID        Instagram professional account ID
-    IG_ACCESS_TOKEN   token with instagram_content_publish (never printed)
+    META_ACCESS_TOKEN token with instagram_content_publish (never printed)
     IG_API_HOST       graph.facebook.com (Facebook Login / System User token, default)
                       or graph.instagram.com (Instagram Login token)
-    IG_API_VERSION    Graph API version, default v26.0
+    META_API_VERSION  Graph API version, default v26.0
     FB_PAGE_ID        Facebook Page ID; optional, switches Facebook posting on. Uses
-                      IG_ACCESS_TOKEN, which must then be a System User token that also
+                      META_ACCESS_TOKEN, which must then be a System User token that also
                       has pages_manage_posts
 """
 
@@ -50,7 +50,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-DEFAULT_FEED = "https://starship-factory.ch/tags/instagram/index.xml"
+DEFAULT_FEED = "https://starship-factory.ch/tags/social-media/index.xml"
 MEDIA_NS = "{http://search.yahoo.com/mrss/}"
 
 # Instagram's limits for single-image feed posts.
@@ -61,7 +61,7 @@ MIN_RATIO, MAX_RATIO = 4 / 5, 1.91
 
 # How many of an account's latest posts are searched for an item's permalink.
 MEDIA_LOOKBACK = 200
-USER_AGENT = "starship-factory-instagram/1.0 (+https://github.com/starshipfactory/starshipfactory.github.io)"
+USER_AGENT = "starship-factory-social-media/1.0 (+https://github.com/starshipfactory/starshipfactory.github.io)"
 
 
 @dataclass
@@ -138,7 +138,7 @@ def marker(link):
 def cmd_check(args):
     feed = Path(args.feed)
     if not feed.exists():
-        print(f"{feed} does not exist: no post is tagged for Instagram. Nothing to check.")
+        print(f"{feed} does not exist: no post is tagged for social media. Nothing to check.")
         return 0
     items = parse_feed(feed.read_text(encoding="utf-8"))
     failed = False
@@ -151,7 +151,7 @@ def cmd_check(args):
         status = "FAIL" if found else "ok"
         print(f"[{status}] {item.title} — {item.link}")
         for problem in found:
-            print(f"::error title=Instagram feed::{item.title}: {problem}")
+            print(f"::error title=Social media feed::{item.title}: {problem}")
         failed |= bool(found)
     print(f"{len(items)} item(s) checked.")
     return 1 if failed else 0
@@ -328,7 +328,7 @@ def cmd_publish(args):
             if error.code != 404:
                 raise
             # Hugo only renders the term page while at least one post carries the tag.
-            print(f"{args.feed} does not exist: no post is tagged for Instagram. Nothing to do.")
+            print(f"{args.feed} does not exist: no post is tagged for social media. Nothing to do.")
             return 0
     else:
         xml_text = Path(args.feed).read_text(encoding="utf-8")
@@ -340,12 +340,12 @@ def cmd_publish(args):
     if not candidates:
         return 0
 
-    user_id, token = env("IG_USER_ID"), env("IG_ACCESS_TOKEN")
+    user_id, token = env("IG_USER_ID"), env("META_ACCESS_TOKEN")
     page_id = env("FB_PAGE_ID")
-    version = env("IG_API_VERSION", "v26.0")
+    version = env("META_API_VERSION", "v26.0")
     connected = bool(user_id and token)
     if not connected and not args.dry_run:
-        print("::error::IG_USER_ID and IG_ACCESS_TOKEN must be set to publish.")
+        print("::error::IG_USER_ID and META_ACCESS_TOKEN must be set to publish.")
         return 1
 
     networks = [Instagram(Graph(env("IG_API_HOST", "graph.facebook.com"), version, token), user_id)]
@@ -408,7 +408,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
 
     check = sub.add_parser("check", help="validate a built feed")
-    check.add_argument("feed", help="path to the built feed, e.g. public/tags/instagram/index.xml")
+    check.add_argument("feed", help="path to the built feed, e.g. public/tags/social-media/index.xml")
     check.add_argument("--public", help="build output directory; verifies the JPEGs were written")
     check.set_defaults(run=cmd_check)
 

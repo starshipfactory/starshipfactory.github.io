@@ -1,11 +1,11 @@
 {{- /*
   RSS for tag term pages (/tags/<term>/index.xml). Forks the theme's
-  layouts/_default/rss.xml for exactly one term: params.instagram.tag. Every other tag
+  layouts/_default/rss.xml for exactly one term: params.social_media.tag. Every other tag
   takes the {{ else }} branch, which is the theme's file copied verbatim — re-merge it
   from the theme when the theme's rss.xml changes.
 
-  The Instagram feed is the hand-off to .github/workflows/instagram.yml. Tagging a German
-  blog post with the opt-in tag puts it in /tags/instagram/index.xml, and Hugo prepares
+  The social media feed is the hand-off to .github/workflows/social-media.yml. Tagging a German
+  blog post with the opt-in tag puts it in /tags/social-media/index.xml, and Hugo prepares
   everything the workflow needs, so the workflow never parses Markdown:
 
     <description>  the finished caption: title, summary, link, hashtags
@@ -24,7 +24,7 @@
   The output is still plain RSS 2.0 with Media RSS, so an RSS-to-Instagram service could
   consume it just as well.
 */ -}}
-{{- $cfg := site.Params.instagram -}}
+{{- $cfg := site.Params.social_media -}}
 {{- if and $cfg (eq .Data.Term $cfg.tag) -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">

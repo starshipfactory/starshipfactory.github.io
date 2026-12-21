@@ -98,7 +98,7 @@ layouts/partials/head.html      # override: honours front-matter `meta_title`
 layouts/blog/list.html          # override: makes /blog/ searchable (see "Search")
 layouts/robots.txt              # override: adds the Sitemap line
 layouts/sitemap.xml             # override: drops noindex pages from the sitemap
-layouts/tags/term.rss.xml       # override: Instagram feed for the opt-in tag (see "Instagram")
+layouts/tags/term.rss.xml       # override: social media feed for the opt-in tag (see "Social media")
 layouts/partials/image.html     # shared image-pipeline renderer (see "Images & media")
 layouts/partials/head/custom-head.html       # canonical + hreflang; calls schema.html
 layouts/partials/head/schema.html            # schema.org JSON-LD
@@ -106,9 +106,9 @@ layouts/shortcodes/img.html     # override: routes {{< img >}} through the pipel
 layouts/shortcodes/video.html   # additive: self-hosted MP4 with poster (see "Images & media")
 layouts/_default/_markup/render-image.html   # markdown image render hook
 lychee.toml                     # link-check config (internal links only)
-.github/workflows/              # build.yml (PRs), deploy.yml (master -> Pages), instagram.yml
-.github/scripts/instagram.py    # validates the Instagram feed, posts to Instagram and Facebook
-.github/scripts/test_instagram.py  # its tests, against a fake Graph API; run by build.yml
+.github/workflows/              # build.yml (PRs), deploy.yml (master -> Pages), social-media.yml
+.github/scripts/social_media.py    # validates the social media feed, posts to Instagram and Facebook
+.github/scripts/test_social_media.py  # its tests, against a fake Graph API; run by build.yml
 static/CNAME                    # starship-factory.ch, copied into public/ on build
 static/css/custom.css           # branding + small fixes (see "Branding")
 static/img/                     # logo variants, social share image
@@ -129,7 +129,7 @@ template. Current forks of a theme (or Hugo built-in) file: `footer.html` (legal
 row), `head.html` (front-matter `meta_title`), `byline.html` (per-language post dates and
 a guarded author lookup), `img.html` (image pipeline), `blog/list.html` (search indexing
 of `/blog/`), `robots.txt` (Sitemap line), `sitemap.xml` (drops noindex pages) and
-`tags/term.rss.xml` (the theme's `rss.xml`, replaced for the Instagram tag only).
+`tags/term.rss.xml` (the theme's `rss.xml`, replaced for the social media tag only).
 Additive, not forks — the theme has no equivalent: `index.html` (home page),
 `partials/image.html`, `shortcodes/video.html`, the render hook, `head/schema.html` and
 `head/custom-head.html` (which fills a designated extension point the theme ships empty).
@@ -507,13 +507,13 @@ that need a fixed, unhashed URL (favicons, `logo.svg`, `social-share.png`).
   a 23 MB WebM. Extract a poster frame into `assets/img/blog/`. The player uses
   `preload="none"`, so only the poster loads until someone presses play.
 
-## Instagram
+## Social media
 
 Blog posts are posted to the club's Instagram account
-(`instagram.com/starship_factory`) **by opt-in**: add the tag `instagram`
-(`params.instagram.tag`) to the post's `tags`. Add it in all three languages, so the tag
+(`instagram.com/starship_factory`) **by opt-in**: add the tag `social-media`
+(`params.social_media.tag`) to the post's `tags`. Add it in all three languages, so the tag
 lists stay diffable; only the German feed is posted, because German is the source of truth
-and the account is Basel-local. Nothing else marks a post for Instagram, and a post without
+and the account is Basel-local. Nothing else marks a post for social media, and a post without
 the tag is never posted.
 
 The same tag also posts to the club's **Facebook Page**, as a link post, once the repository
@@ -523,19 +523,19 @@ otherwise.
 The pipeline has three parts, and the split is deliberate — **Hugo prepares, the workflow
 only posts**:
 
-- **`layouts/tags/term.rss.xml`** renders `/tags/instagram/index.xml` as RSS 2.0 + Media
+- **`layouts/tags/term.rss.xml`** renders `/tags/social-media/index.xml` as RSS 2.0 + Media
   RSS. Each item carries the finished caption in `<description>` (title, summary,
-  `instagram_read_more`, permalink, hashtags from `params.instagram.hashtags` plus the
+  `instagram_read_more`, permalink, hashtags from `params.social_media.hashtags` plus the
   post's own tags) and a dedicated JPEG in `<enclosure>`. Instagram accepts JPEG only, so
   the image is a 1080px-wide derivative, cropped to 4:5 or 1.91:1 only when it falls
   outside that range. Source image: `images[0]` in front matter, else the first bundle
   image, else the first Markdown image. Every other tag feed takes the theme's template,
   copied verbatim. `<media:description>` carries the Facebook text: the same caption without
   the "link in bio" line, since links are clickable there.
-- **`build.yml`** runs `instagram.py check` on every PR. A tagged post with no usable
+- **`build.yml`** runs `social_media.py check` on every PR. A tagged post with no usable
   image, a caption over 2,200 characters or more than 30 hashtags fails the build.
-  It also runs `test_instagram.py`, which never contacts Meta.
-- **`instagram.yml`** runs `instagram.py publish` after every successful deploy, daily
+  It also runs `test_social_media.py`, which never contacts Meta.
+- **`social-media.yml`** runs `social_media.py publish` after every successful deploy, daily
   and on demand (dry run by default). It reads the **live** German feed and posts each item
   that is not yet on the account. The networks run independently: a failure on one neither
   blocks the other nor causes a repost there.
@@ -561,11 +561,11 @@ Consequences:
 2. A Meta app with `instagram_content_publish`. Use a **System User token** from Meta
    Business Suite: it does not expire. (An Instagram Login token expires after 60 days;
    then also set the variable `IG_API_HOST=graph.instagram.com`.)
-3. GitHub environment **`instagram`**, restricted to `master`, with the secrets
-   `IG_USER_ID` and `IG_ACCESS_TOKEN`.
-4. Repository variable **`INSTAGRAM_ENABLED=true`**. Until then the automatic runs are
-   skipped; manual dry runs work regardless. Optional: `IG_API_VERSION` (default `v26.0`).
-5. For Facebook: the System User token in `IG_ACCESS_TOKEN` additionally needs
+3. GitHub environment **`social-media`**, restricted to `master`, with the secrets
+   `IG_USER_ID` and `META_ACCESS_TOKEN`.
+4. Repository variable **`SOCIAL_MEDIA_ENABLED=true`**. Until then the automatic runs are
+   skipped; manual dry runs work regardless. Optional: `META_API_VERSION` (default `v26.0`).
+5. For Facebook: the System User token in `META_ACCESS_TOKEN` additionally needs
    `pages_manage_posts` (an Instagram Login token cannot post to a Page), the System User
    needs content access to the Page, and the repository variable **`FB_PAGE_ID`** must be
    set. Leave it unset to post to Instagram only.

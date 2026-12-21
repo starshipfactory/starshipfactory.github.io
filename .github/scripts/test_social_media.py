@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Tests for instagram.py's publish command, against a fake Graph API. Nothing here
-touches the network. Run with: python3 .github/scripts/test_instagram.py"""
+"""Tests for social_media.py's publish command, against a fake Graph API. Nothing here
+touches the network. Run with: python3 .github/scripts/test_social_media.py"""
 
 import argparse
 import contextlib
@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from unittest import mock
 
-import instagram
+import social_media
 
 LINKS = [f"https://example.org/2026/01/0{n}/post-{n}/" for n in (1, 2)]
 
@@ -92,7 +92,7 @@ class PublishTest(unittest.TestCase):
         self.meta = FakeMeta()
 
     def publish(self, dry_run=False, **environment):
-        variables = {"IG_USER_ID": "IG", "IG_ACCESS_TOKEN": "SYSTEM-TOKEN", "FB_PAGE_ID": "PAGE", **environment}
+        variables = {"IG_USER_ID": "IG", "META_ACCESS_TOKEN": "SYSTEM-TOKEN", "FB_PAGE_ID": "PAGE", **environment}
         output = io.StringIO()
         with tempfile.NamedTemporaryFile("w", suffix=".xml", encoding="utf-8") as file, \
                 mock.patch.dict(os.environ, variables, clear=True), \
@@ -100,7 +100,7 @@ class PublishTest(unittest.TestCase):
                 contextlib.redirect_stdout(output):
             file.write(feed())
             file.flush()
-            code = instagram.cmd_publish(argparse.Namespace(feed=file.name, max_age_days=30, dry_run=dry_run))
+            code = social_media.cmd_publish(argparse.Namespace(feed=file.name, max_age_days=30, dry_run=dry_run))
         self.output = output.getvalue()
         self.assertNotIn("TOKEN", self.output)
         return code
@@ -176,13 +176,13 @@ class PublishTest(unittest.TestCase):
         self.assert_posted(2, 2)
 
     def test_whitespace_in_settings_is_ignored(self):
-        self.assertEqual(self.publish(IG_USER_ID=" IG\n", IG_ACCESS_TOKEN="SYSTEM-TOKEN\n", FB_PAGE_ID="PAGE "), 0)
+        self.assertEqual(self.publish(IG_USER_ID=" IG\n", META_ACCESS_TOKEN="SYSTEM-TOKEN\n", FB_PAGE_ID="PAGE "), 0)
         self.assert_posted(2, 2)
 
     def test_invalid_url_does_not_leak_the_token(self):
         # Not mocked: http.client rejects the URL before it connects.
-        with self.assertRaises(instagram.GraphError) as caught:
-            instagram.Graph("graph.facebook.com", "v26.0", "SYSTEM-TOKEN").call("GET", "PA GE")
+        with self.assertRaises(social_media.GraphError) as caught:
+            social_media.Graph("graph.facebook.com", "v26.0", "SYSTEM-TOKEN").call("GET", "PA GE")
         self.assertNotIn("TOKEN", str(caught.exception))
 
 

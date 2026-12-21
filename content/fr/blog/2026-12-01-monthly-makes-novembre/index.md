@@ -17,7 +17,7 @@ tags:
   - "impression-3d"
   - "synthetiseur"
   - "textile"
-  - "instagram"
+  - "social-media"
 ---
 
 Chaque semaine, quelque chose voit le jour à la Starship Factory : pendant les soirées ouvertes, le week-end, parfois

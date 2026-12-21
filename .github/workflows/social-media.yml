@@ -1,8 +1,8 @@
-name: Post to Instagram and Facebook
+name: Post to social media
 
-# Posts blog posts tagged `instagram` (params.instagram.tag) to the club's Instagram
-# account and Facebook Page. Hugo prepares caption and image in /tags/instagram/index.xml (see
-# layouts/tags/term.rss.xml); .github/scripts/instagram.py posts every item in that feed
+# Posts blog posts tagged `social-media` (params.social_media.tag) to the club's Instagram
+# account and Facebook Page. Hugo prepares texts and image in /tags/social-media/index.xml
+# (see layouts/tags/term.rss.xml); .github/scripts/social_media.py posts every item in that feed
 # whose permalink is not yet in one of the account's captions, and likewise for the Page.
 #
 # Because the account is the record of what was posted, every trigger below is safe to
@@ -12,9 +12,9 @@ name: Post to Instagram and Facebook
 #     serving the old feed);
 #   - by hand, with dry_run on by default to preview the captions.
 #
-# Setup — see the "Instagram" section in CLAUDE.md:
-#   environment `instagram`: secrets IG_USER_ID and IG_ACCESS_TOKEN
-#   repository variable INSTAGRAM_ENABLED=true, which switches the automatic runs on
+# Setup — see the "Social media" section in CLAUDE.md:
+#   environment `social-media`: secrets IG_USER_ID and META_ACCESS_TOKEN
+#   repository variable SOCIAL_MEDIA_ENABLED=true, which switches the automatic runs on
 #   repository variable FB_PAGE_ID, optional: also post to this Facebook Page
 on:
   workflow_run:
@@ -39,16 +39,16 @@ permissions:
 
 # Never run two at once: both would see the same post as missing and post it twice.
 concurrency:
-  group: instagram
+  group: social-media
   cancel-in-progress: false
 
 jobs:
   post:
     if: >-
-      (vars.INSTAGRAM_ENABLED == 'true' || inputs.dry_run) &&
+      (vars.SOCIAL_MEDIA_ENABLED == 'true' || inputs.dry_run) &&
       (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
-    environment: instagram
+    environment: social-media
     steps:
       - name: Check out
         uses: actions/checkout@v7
@@ -58,11 +58,11 @@ jobs:
       - name: Post new blog posts
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           # graph.facebook.com for a System User token (recommended, does not expire),
           # graph.instagram.com for an Instagram Login token.
           IG_API_HOST: ${{ vars.IG_API_HOST }}
-          IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+          META_API_VERSION: ${{ vars.META_API_VERSION }}
           # Unset: Facebook is skipped. Needs a System User token with pages_manage_posts.
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
           MAX_AGE_DAYS: ${{ inputs.max_age_days || 30 }}
@@ -70,4 +70,4 @@ jobs:
         run: |
           args=(publish --max-age-days "$MAX_AGE_DAYS")
           if [ "$DRY_RUN" = true ]; then args+=(--dry-run); fi
-          python3 .github/scripts/instagram.py "${args[@]}"
+          python3 .github/scripts/social_media.py "${args[@]}"

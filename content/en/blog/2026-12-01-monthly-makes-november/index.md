@@ -17,7 +17,7 @@ tags:
   - "3d-printing"
   - "synthesizer"
   - "textiles"
-  - "instagram"
+  - "social-media"
 ---
 
 Something gets made at Starship Factory every week: on the open evenings, at weekends, sometimes late at night. Most
