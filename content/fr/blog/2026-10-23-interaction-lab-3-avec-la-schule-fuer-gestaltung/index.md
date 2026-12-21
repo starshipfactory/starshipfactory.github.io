@@ -17,6 +17,7 @@ tags:
   - "arduino"
   - "impression-3d"
   - "synthetiseur"
+  - "instagram"
 ---
 
 Pendant quatre week-ends, la Starship Factory s’est transformée en salle de classe : les étudiant·e·s de la filière

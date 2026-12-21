@@ -9,6 +9,7 @@ categories:
   - "Site web"
 tags:
   - "site-web"
+  - "instagram"
 ---
 
 La Starship Factory a un nouveau site web.

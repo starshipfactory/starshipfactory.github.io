@@ -16,6 +16,7 @@ tags:
   - "makeymakey"
   - "prototyping"
   - "rheinleben"
+  - "instagram"
 ---
 
 What actually is a controller? That was the opening question of the workshop *Prototyping controllers with MakeyMakey*,

@@ -16,6 +16,7 @@ tags:
   - "makeymakey"
   - "prototyping"
   - "rheinleben"
+  - "instagram"
 ---
 
 Was ist eigentlich ein Controller? Mit dieser Frage begann der Workshop *Controller prototypen mit MakeyMakey*, den
