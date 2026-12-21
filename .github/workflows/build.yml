@@ -47,10 +47,13 @@ jobs:
         # Pagefind indexes the built output, so it has to run after Hugo.
         run: npx -y pagefind --site public
 
-      - name: Check Instagram feed
-        # Posts tagged `instagram` are posted by instagram.yml once merged. Catch what
+      - name: Test the social media script
+        run: python3 -B .github/scripts/test_social_media.py
+
+      - name: Check social media feed
+        # Posts tagged `social-media` are posted by social-media.yml once merged. Catch what
         # Instagram would reject (no image, caption too long, …) here, not after merge.
-        run: python3 .github/scripts/instagram.py check public/tags/instagram/index.xml --public public
+        run: python3 .github/scripts/social_media.py check public/tags/social-media/index.xml --public public
 
       - name: Build for link check
         # A second render with relativeURLs. The production build above writes

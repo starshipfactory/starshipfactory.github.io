@@ -9,7 +9,7 @@ categories:
   - "Webseite"
 tags:
   - "webseite"
-  - "instagram"
+  - "social-media"
 ---
 
 Die Starship Factory hat eine neue Webseite bekommen.

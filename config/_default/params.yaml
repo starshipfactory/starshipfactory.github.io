@@ -64,12 +64,12 @@ organization:
       opens: "19:30"
       closes: "22:00"
 
-######################## instagram ####################
-# Opt-in auto-posting to Instagram. Tagging a German blog post with `tag` lists it in
-# /tags/instagram/index.xml, which layouts/tags/term.rss.xml turns into a feed carrying a
-# finished caption and a JPEG for every post. .github/workflows/instagram.yml posts each
-# item that is not on the account yet. See the "Instagram" section in CLAUDE.md.
-instagram:
-  tag: "instagram"
-  # Always appended to the caption, before the post's own tags. Without the leading #.
+######################## social media #################
+# Opt-in auto-posting to Instagram and the Facebook Page. Tagging a German blog post with `tag` lists it in
+# /tags/social-media/index.xml, which layouts/tags/term.rss.xml turns into a feed carrying a
+# finished caption, a JPEG and the Facebook text for every post.
+# .github/workflows/social-media.yml posts each item that is not online yet. See the "Social media" section in CLAUDE.md.
+social_media:
+  tag: "social-media"
+  # Always appended to the text, before the post's own tags. Without the leading #.
   hashtags: ["starshipfactory", "makerspace", "basel"]

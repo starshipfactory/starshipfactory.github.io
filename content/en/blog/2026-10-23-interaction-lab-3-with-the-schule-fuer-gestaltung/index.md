@@ -17,7 +17,7 @@ tags:
   - "arduino"
   - "3d-printing"
   - "synthesizer"
-  - "instagram"
+  - "social-media"
 ---
 
 For four weekends, Starship Factory was a classroom: students of the HF Interaction Design programme at the
