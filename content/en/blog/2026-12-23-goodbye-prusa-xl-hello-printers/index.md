@@ -14,6 +14,7 @@ tags:
   - "printers"
   - "label-printers"
   - "workshop"
+  - "social-media"
 ---
 
 Something has changed in the workshop: the Prusa XL is no longer with us. In its place there's

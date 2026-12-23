@@ -14,6 +14,7 @@ tags:
   - "drucker"
   - "labeldrucker"
   - "werkstatt"
+  - "social-media"
 ---
 
 In der Werkstatt hat sich etwas verändert: Der Prusa XL steht nicht mehr bei uns. Dafür gibt

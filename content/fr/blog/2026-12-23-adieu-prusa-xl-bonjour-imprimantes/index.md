@@ -14,6 +14,7 @@ tags:
   - "imprimantes"
   - "imprimantes-etiquettes"
   - "atelier"
+  - "social-media"
 ---
 
 Du changement à l’atelier : la Prusa XL n’est plus chez nous. À la place, il y a maintenant
