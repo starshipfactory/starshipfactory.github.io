@@ -71,6 +71,11 @@ de:
         url: "/textil/"
         parent: "werkstatt"
         weight: 6
+      - identifier: "drucker"
+        name: "Drucker"
+        url: "/drucker/"
+        parent: "werkstatt"
+        weight: 7
       # "Verein" is a grouping entry only: it has no page of its own. The theme's
       # header.html renders a parent with children as href="#" plus a dropdown, and
       # footer.html renders it as a column heading above its children.
@@ -191,6 +196,11 @@ en:
         url: "/textiles/"
         parent: "werkstatt"
         weight: 6
+      - identifier: "drucker"
+        name: "Printers"
+        url: "/printers/"
+        parent: "werkstatt"
+        weight: 7
       # Grouping entry only, no page of its own — see the German menu above.
       # "Verein" is the Swiss registered association; "Association" is the plain
       # English equivalent members actually use when speaking English.
@@ -310,6 +320,11 @@ fr:
         url: "/textile/"
         parent: "werkstatt"
         weight: 6
+      - identifier: "drucker"
+        name: "Imprimantes"
+        url: "/imprimantes/"
+        parent: "werkstatt"
+        weight: 7
       # Grouping entry only, no page of its own — see the German menu above.
       # "Verein" is the Swiss registered association; "Association" is the plain French
       # equivalent, and the German term is glossed on first use in the content.
