@@ -121,7 +121,20 @@ Xtool Wonderpress et bien plus encore.
 {{< column >}}
 {{< img src="/img/home/textil_kniterate.jpeg" alt="Machine à tricoter Kniterate" sizes="column" >}}
 {{< /column >}}
+{{< /columns >}}
 
+{{< columns count=2 >}}
+{{< column >}}
+{{< img src="/img/drucker/drucker_ecke.jpeg" alt="L’imprimante laser couleur Samsung CLX-3305 et les deux imprimantes d’étiquettes Brother QL-700 et P700 sur une table, à côté d’une page de test" sizes="column" >}}
+{{< /column >}}
+{{< column >}}
+### Imprimantes
+À la Starship Factory, nous avons une imprimante laser couleur Samsung CLX-3305 et deux
+imprimantes d’étiquettes Brother : la QL-700 pour les étiquettes papier et la P700 pour
+les rubans laminés. Tu peux utiliser toutes les imprimantes pour tes projets.
+
+{{< button link="/fr/imprimantes/" text="En savoir plus" style="secondary" >}}
+{{< /column >}}
 {{< /columns >}}
 
 ## Dernières nouvelles

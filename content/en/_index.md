@@ -116,7 +116,20 @@ In our textile workshop we have a knitting machine, an embroidery machine, an XT
 {{< column >}}
 {{< img src="/img/home/textil_kniterate.jpeg" alt="Kniterate knitting machine" sizes="column" >}}
 {{< /column >}}
+{{< /columns >}}
 
+{{< columns count=2 >}}
+{{< column >}}
+{{< img src="/img/drucker/drucker_ecke.jpeg" alt="The Samsung CLX-3305 colour laser printer and the two Brother label printers QL-700 and P700 on a table, with a test page next to them" sizes="column" >}}
+{{< /column >}}
+{{< column >}}
+### Printers
+At Starship Factory we have a Samsung CLX-3305 colour laser printer and two label printers
+from Brother: the QL-700 for paper labels and the P700 for laminated label tape. You can use
+all of the printers for your projects.
+
+{{< button link="/en/printers/" text="Learn more" style="secondary" >}}
+{{< /column >}}
 {{< /columns >}}
 
 ## Latest news

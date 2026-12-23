@@ -116,7 +116,20 @@ In unserer Textilwerkstatt haben wir eine Strickmaschine, Stickmaschine, Xtool W
 {{< column >}}
 {{< img src="/img/home/textil_kniterate.jpeg" alt="Kniterate Strickmaschine" sizes="column" >}}
 {{< /column >}}
+{{< /columns >}}
 
+{{< columns count=2 >}}
+{{< column >}}
+{{< img src="/img/drucker/drucker_ecke.jpeg" alt="Der Samsung CLX-3305 Farblaserdrucker und die beiden Brother Labeldrucker QL-700 und P700 auf einem Tisch, daneben eine Testseite" sizes="column" >}}
+{{< /column >}}
+{{< column >}}
+### Drucker
+In der Starship Factory haben wir einen Samsung CLX-3305 Farblaserdrucker und zwei Labeldrucker von Brother: den
+QL-700 für Papieretiketten und den P700 für laminierte Schriftbänder. Alle Drucker kannst du 
+für deine Projekte nutzen.
+
+{{< button link="/drucker/" text="Mehr erfahren" style="secondary" >}}
+{{< /column >}}
 {{< /columns >}}
 
 ## Neueste Nachrichten
