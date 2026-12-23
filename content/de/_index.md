@@ -120,7 +120,7 @@ In unserer Textilwerkstatt haben wir eine Strickmaschine, Stickmaschine, Xtool W
 
 {{< columns count=2 >}}
 {{< column >}}
-{{< img src="/img/drucker/drucker_ecke.jpeg" alt="Der Samsung CLX-3305 Farblaserdrucker und die beiden Brother Labeldrucker QL-700 und P700 auf einem Tisch, daneben eine Testseite" loading="eager" fetchpriority="high" sizes="column" >}}
+{{< img src="/img/drucker/drucker_ecke.jpeg" alt="Der Samsung CLX-3305 Farblaserdrucker und die beiden Brother Labeldrucker QL-700 und P700 auf einem Tisch, daneben eine Testseite" sizes="column" >}}
 {{< /column >}}
 {{< column >}}
 ### Drucker

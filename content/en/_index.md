@@ -120,7 +120,7 @@ In our textile workshop we have a knitting machine, an embroidery machine, an XT
 
 {{< columns count=2 >}}
 {{< column >}}
-{{< img src="/img/drucker/drucker_ecke.jpeg" alt="The Samsung CLX-3305 colour laser printer and the two Brother label printers QL-700 and P700 on a table, with a test page next to them" loading="eager" fetchpriority="high" sizes="column" >}}
+{{< img src="/img/drucker/drucker_ecke.jpeg" alt="The Samsung CLX-3305 colour laser printer and the two Brother label printers QL-700 and P700 on a table, with a test page next to them" sizes="column" >}}
 {{< /column >}}
 {{< column >}}
 ### Printers

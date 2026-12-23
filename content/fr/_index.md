@@ -125,7 +125,7 @@ Xtool Wonderpress et bien plus encore.
 
 {{< columns count=2 >}}
 {{< column >}}
-{{< img src="/img/drucker/drucker_ecke.jpeg" alt="L’imprimante laser couleur Samsung CLX-3305 et les deux imprimantes d’étiquettes Brother QL-700 et P700 sur une table, à côté d’une page de test" loading="eager" fetchpriority="high" sizes="column" >}}
+{{< img src="/img/drucker/drucker_ecke.jpeg" alt="L’imprimante laser couleur Samsung CLX-3305 et les deux imprimantes d’étiquettes Brother QL-700 et P700 sur une table, à côté d’une page de test" sizes="column" >}}
 {{< /column >}}
 {{< column >}}
 ### Imprimantes
